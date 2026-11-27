@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { leads } from "@/db/schema";
 
 export const runtime = "nodejs";
@@ -46,6 +46,7 @@ export async function POST(request: Request) {
   if (notes.length > 600) return bad("Notes are too long.");
 
   try {
+    const db = getDb();
     const inserted = await db
       .insert(leads)
       .values({ name, contact, vehicle, service, notes: notes || null, source })
